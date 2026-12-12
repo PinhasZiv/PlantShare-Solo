@@ -133,6 +133,7 @@ supabase/
     0001_init.sql   טבלאות, הרשאות, פונקציות, והתזמון היומי
     0002_snooze.sql טבלת ההשהיות - מריצים ביחד עם 0001, תמיד באותו סדר
     0003_api_access.sql הרשאות ה-API לסכמה plantshare
+    0004_member_management.sql קוד הזמנה חדש, וניקוי השהיות של מי שיצא או הוסר
   functions/
     _shared/due.ts          כללי ההשקיה (מקור האמת)
     _shared/webpush.ts      הצפנת push לפי RFC 8291
