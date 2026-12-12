@@ -42,6 +42,8 @@ export interface FakeDb {
   wateringEvents: { id: string; plant_id: string; user_id: string; watered_on: string; created_at: string; prev_next_due_date?: string }[]
   /** Other space members fetchPeople() should resolve names for - the signed-in user's own profile is always included automatically. */
   otherPeople: { id: string; display_name: string | null; avatar_url: string | null; email: string | null }[]
+  /** The signed-in person's role in the space - the one who made it by default. */
+  selfRole: 'owner' | 'member'
 }
 
 export function makeFakeDb(overrides?: Partial<FakeDb>): FakeDb {
@@ -69,6 +71,7 @@ export function makeFakeDb(overrides?: Partial<FakeDb>): FakeDb {
     snoozes: new Map(),
     wateringEvents: [],
     otherPeople: [],
+    selfRole: 'owner',
     ...overrides,
   }
 }
@@ -117,6 +120,24 @@ export async function installSupabaseMock(page: Page, db: FakeDb): Promise<void>
       target.last_watered_date = body.p_today
       target.last_watered_by = db.profile.id
       return json(route, wantsSingle ? event : [event])
+    }
+
+    if (table === 'regenerate_invite_code' && method === 'POST') {
+      // regenerate_invite_code() - see 0004_member_management.sql: owner only.
+      const body = request.postDataJSON() as { p_space: string }
+      const target = db.spaces.find((space) => space.id === body.p_space)
+      if (!target) return json(route, { message: 'not_owner' }, 403)
+      if (db.selfRole !== 'owner') return json(route, { message: 'not_owner' }, 403)
+      target.invite_code = target.invite_code === 'XYZ789' ? 'QRS456' : 'XYZ789'
+      return json(route, wantsSingle ? target : [target])
+    }
+
+    if (table === 'space_members' && method === 'DELETE') {
+      // removeMember(): RLS lets only the owner remove someone else.
+      const userId = eqValue(url, 'user_id')
+      if (db.selfRole !== 'owner' && userId !== db.profile.id) return json(route, [])
+      db.otherPeople = db.otherPeople.filter((person) => person.id !== userId)
+      return json(route, [])
     }
 
     if (table === 'profiles' && method === 'GET') {
@@ -183,7 +204,7 @@ export async function installSupabaseMock(page: Page, db: FakeDb): Promise<void>
       // everyone in otherPeople, each with their profile embedded.
       const self = { id: db.profile.id, display_name: db.profile.display_name, avatar_url: db.profile.avatar_url, email: db.profile.email }
       const members = [
-        { user_id: self.id, role: 'owner', profile: self },
+        { user_id: self.id, role: db.selfRole, profile: self },
         ...db.otherPeople.map((person) => ({ user_id: person.id, role: 'member', profile: person })),
       ]
       return json(

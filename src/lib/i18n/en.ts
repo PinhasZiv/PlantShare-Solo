@@ -184,6 +184,15 @@ export const en: Strings = {
       `Delete "${name}" for everyone? All its plants and history are removed.`,
     removed: 'Space deleted.',
     switchAria: 'Current space',
+    newCode: 'Create a new code',
+    confirmNewCode: 'The current code will stop working; everyone already in the space stays. Create a new code?',
+    newCodeDone: (code: string) => `New code: ${code}`,
+    removeMember: 'Remove',
+    removeMemberAria: (name: string) => `Remove ${name} from the space`,
+    removeMemberTitle: 'Remove from space',
+    confirmRemoveMember: (name: string) =>
+      `Remove ${name} from the space? Plants and waterings already logged stay. To stop them rejoining with the current code, create a new invite code.`,
+    memberRemoved: (name: string) => `${name} was removed from the space.`,
   },
 
   spaceSetup: {
