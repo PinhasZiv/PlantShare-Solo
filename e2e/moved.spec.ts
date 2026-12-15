@@ -23,7 +23,9 @@ test('the moved notice points to HouseHero, in Hebrew', async ({ page }) => {
 test('the moved notice reads in English too', async ({ page }) => {
   await seedSession(page)
   await page.addInitScript(() => window.localStorage.setItem('plantshare.language', 'en'))
-  await installSupabaseMock(page, makeFakeDb())
+  const db = makeFakeDb()
+  db.profile.language = 'en'
+  await installSupabaseMock(page, db)
   await page.goto('/')
 
   await expect(page.getByRole('status', { name: 'PlantShare has moved to HouseHero' })).toBeVisible()
