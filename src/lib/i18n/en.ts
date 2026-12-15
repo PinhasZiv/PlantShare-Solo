@@ -11,6 +11,12 @@ import type { Strings } from './he'
 export const en: Strings = {
   appName: 'PlantShare',
 
+  moved: {
+    title: 'PlantShare has moved to HouseHero',
+    body: 'This site is now read-only. Watering, snoozes and reminders carry on in the Plants tab of HouseHero.',
+    link: 'Go to HouseHero',
+  },
+
   nav: {
     tonight: 'Tonight',
     plants: 'Plants',

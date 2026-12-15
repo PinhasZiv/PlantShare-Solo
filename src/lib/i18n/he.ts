@@ -13,6 +13,12 @@ import { days, plants as plantCount } from '../format'
 export const he = {
   appName: 'PlantShare',
 
+  moved: {
+    title: 'PlantShare עבר ל-HouseHero',
+    body: 'האתר הזה נשאר לקריאה בלבד. סימון השקיות, השהיות והתראות ממשיכים בלשונית הצמחים ב-HouseHero.',
+    link: 'מעבר ל-HouseHero',
+  },
+
   nav: {
     tonight: 'הערב',
     plants: 'צמחים',

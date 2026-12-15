@@ -8,6 +8,7 @@ import { TonightScreen } from './components/TonightScreen'
 import { PlantsScreen } from './components/PlantsScreen'
 import { SpaceScreen, SpaceSetup } from './components/SpaceScreen'
 import { SettingsScreen } from './components/SettingsScreen'
+import { MovedBanner } from './components/MovedBanner'
 import { applyLanguageToDocument, useI18n } from './lib/i18n'
 import { GearIcon, LeafMark, ListIcon, PeopleIcon, TonightIcon } from './components/Icons'
 
@@ -107,6 +108,7 @@ function Shell() {
           </select>
         )}
       </header>
+      <MovedBanner />
 
       <main className="app-body">
         {tab === 'tonight' && <TonightScreen onManagePlants={() => setTab('plants')} />}
